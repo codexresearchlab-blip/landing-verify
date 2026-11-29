@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Misma política que la tienda, sin los hosts de Google: esta página sólo
+       carga el píxel de Meta. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com">
+  <title>Cyber Monday | Codex Research</title>
+  <!-- Página puente para anuncios en verify.codexresearchlab.com. Fuera de
+       buscadores y sin enlaces desde la tienda. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0C0E">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cyber Monday | Codex Research">
+  <meta property="og:image" content="https://codexresearchlab.com/assets/og-default.png">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <style>
+    /* Base mínima (la tienda la trae en styles.css; aquí la página es autónoma). */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', -apple-system, 'Segoe UI', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Sólo esta página: una columna centrada y corta, como una página puente.
+       Paleta acromática + un acento (#FF5A1F) que vive únicamente en la tarjeta
+       de la promoción y en el botón, y nunca lleva texto blanco encima. */
+    .cm {
+      --ink: #0B0C0E; --ink-2: #3A3A3C; --mute: #6E6E6E; --line: #DCDCDC; --soft: #EDEDED; --acc: #FF5A1F;
+      --page: #FFFFFF; --text: var(--ink); --text-2: var(--ink-2); --text-3: var(--mute); --rule: var(--line); --glow: var(--soft);
+      min-height: 100svh; color: var(--text);
+      background:
+        radial-gradient(520px 420px at 0% 0%, var(--glow), transparent 70%),
+        radial-gradient(560px 460px at 100% 18%, var(--glow), transparent 70%),
+        var(--page);
+    }
+    /* Fondo oscuro (activo). Para volver al blanco: quitar cm--dark del <body>
+       y usar logo-horizontal-dark.png. */
+    .cm--dark { --page: #0B0C0E; --text: #FFFFFF; --text-2: #EDEDED; --text-3: #DCDCDC; --rule: #3A3A3C; --glow: rgba(58, 58, 60, .55); }
+
+    .cm-page { width: min(440px, 100% - 2.5rem); margin-inline: auto; padding: 1.5rem 0 2rem; text-align: center; }
+    .cm-logo img { height: 22px; width: auto; margin-inline: auto; }
+    .cm h1 { margin-top: 1.05rem; font-size: .72rem; line-height: 1.5; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--text-2); text-wrap: balance; }
+
+    .cm-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: .9rem 0 0; padding: 0; list-style: none; }
+    .cm-chips li { display: inline-flex; align-items: center; gap: .45rem; padding: .34rem .75rem; border: 1px solid var(--rule); border-radius: 999px; font-size: .78rem; line-height: 1.2; color: var(--text-2); white-space: nowrap; }
+    .cm-chips li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    .cm-card {
+      margin-top: 1.35rem; padding: 1.55rem 1.4rem 1.3rem; border-radius: 16px;
+      background: var(--ink); color: #FFFFFF; border: 1px solid var(--acc);
+      box-shadow: 0 18px 50px rgba(255, 90, 31, .34);
+    }
+    .cm-when { font-size: .78rem; font-weight: 600; letter-spacing: .22em; color: var(--line); }
+    .cm-card h2 { margin: .95rem 0 .85rem; font-size: clamp(1.68rem, 7.3vw, 2.45rem); line-height: 1.06; letter-spacing: -.028em; font-weight: 700; }
+    .cm-card h2 span { display: block; }
+    .cm-card h2 .is-acc { color: var(--acc); }
+    .cm-desc { font-size: .95rem; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+    .cm-count {
+      display: inline-flex; align-items: baseline; gap: .65rem; margin-top: 1.05rem; padding: .5rem 1rem;
+      border: 1px solid var(--ink-2); border-radius: 999px; background: rgba(255, 255, 255, .05);
+    }
+    .cm-count span { font-size: .66rem; font-weight: 500; letter-spacing: .2em; color: var(--line); }
+    .cm-count b { font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cm-fine { margin-top: 1rem; font-size: .74rem; line-height: 1.45; color: var(--line); text-wrap: pretty; }
+
+    .cm-enter {
+      display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%;
+      margin-top: 1rem; padding: 1rem 1.5rem; border-radius: 999px;
+      background: var(--acc); color: var(--ink); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em;
+      transition: transform .4s cubic-bezier(.32, .72, 0, 1), box-shadow .4s cubic-bezier(.32, .72, 0, 1);
+    }
+    .cm-enter svg { flex: none; transition: transform .4s cubic-bezier(.32, .72, 0, 1); }
+    .cm-enter:hover { box-shadow: 0 12px 30px rgba(255, 90, 31, .38); }
+    .cm-enter:hover svg { transform: translateX(4px); }
+    .cm-enter:active { transform: scale(.98); }
+    .cm-enter:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .cm-confirm { margin: .95rem auto 0; max-width: 23rem; font-size: .8rem; line-height: 1.5; color: var(--text-3); }
+    .cm-confirm b { color: var(--text); font-weight: 700; }
+
+    .cm-legal { margin-top: 2.1rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); text-align: left; font-size: .72rem; line-height: 1.55; color: var(--text-3); }
+    .cm-legal h2 { margin-bottom: .5rem; font-size: .64rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--text-2); }
+    .cm-legal p + p { margin-top: .35rem; }
+
+    @media (min-width: 720px) {
+      .cm-page { padding-top: 3.5rem; }
+      .cm-logo img { height: 26px; }
+      .cm-chips { margin-inline: -2rem; }
+      .cm-card { padding: 1.65rem 1.5rem 1.4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cm-enter, .cm-enter svg { transition: none; } }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1589772189600279');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1589772189600279&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body class="cm cm--dark">
+  <div class="cm-page">
+    <header class="cm-logo">
+      <img src="/assets/logo-horizontal-light.png" alt="Codex Research" width="914" height="108">
+    </header>
+
+    <main>
+      <h1>Lab-grade peptides, traceable to the batch.</h1>
+      <ul class="cm-chips">
+        <li>99% HPLC purity</li>
+        <li>COA for every batch</li>
+        <li>Ships from local stock</li>
+      </ul>
+
+      <section class="cm-card">
+        <!-- Fechas: el vial de regalo va del 30-nov al 6-dic (ver END en el script).
+             El 30% del pack de 10 sigue hasta el 15-dic (promoEnd en data.js; la
+             ficha lo anuncia como «Offer until Dec 15»). -->
+        <p class="cm-when">CYBER MONDAY · NOV 30 – DEC 6</p>
+        <h2><span>Up to 30% off kits</span><span class="is-acc">+ a free mystery gift</span></h2>
+        <p class="cm-desc">Kits of 3, 5 and 10 vials are 8%, 15% and 30% off the single-vial price. Every order with a peptide kit gets one free mystery vial.</p>
+        <p class="cm-count"><span>ENDS IN</span><b data-cm-count>Dec 6</b></p>
+        <p class="cm-fine">One mystery vial per order, while supplies last. The 30% kit price runs through Dec 15. Percentage codes can’t be used on kits.</p>
+      </section>
+
+      <a class="cm-enter" id="cmEnter" href="https://codexresearchlab.com/catalog/?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=cyber-monday">
+        <span>Enter site</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <p class="cm-confirm">By entering, you confirm that you are <b>21 or older</b> and that the products are for <b>laboratory research use only</b>, not for human or animal consumption.</p>
+    </main>
+
+    <footer class="cm-legal">
+      <h2>Research use only</h2>
+      <p>All products on this site are sold solely for research and development use, and are not intended for human consumption of any kind. The statements on this site have not been evaluated by any health authority, and the products are not intended to diagnose, treat, cure or prevent any disease.</p>
+      <p>Sold only to adults 21 or older for laboratory research. We cancel any order that refers to human use, dosing or administration.</p>
+      <p>© 2026 Codex Research.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Clic en el botón: evento personalizado del píxel y, un instante después,
+      // la navegación (sin esa pausa el navegador puede cortar el envío).
+      var a = document.getElementById('cmEnter');
+      a.addEventListener('click', function (e) {
+        var sent = false;
+        try { if (typeof fbq === 'function') { fbq('trackCustom', 'EnterSiteCyberMonday'); sent = true; } } catch (err) { /* sin píxel */ }
+        if (!sent || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var href = a.href;
+        setTimeout(function () { location.href = href; }, 300);
+      });
+
+      // Cuenta atrás: 6-dic 23:59:59 ET (UTC-5, la misma hora en Panamá).
+      var END = Date.UTC(2026, 11, 7, 4, 59, 59);
+      var out = document.querySelector('[data-cm-count]');
+      function two(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var s = Math.floor((END - Date.now()) / 1000);
+        if (s <= 0) { out.textContent = 'ended'; out.previousElementSibling.textContent = 'DEC 6'; return false; }
+        out.textContent = Math.floor(s / 86400) + 'd ' + two(Math.floor(s % 86400 / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
+        return true;
+      }
+      if (tick()) { var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000); }
+    })();
+  </script>
+</body>
+</html>
