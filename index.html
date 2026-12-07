@@ -6,14 +6,14 @@
   <!-- Misma política que la tienda, sin los hosts de Google: esta página sólo
        carga el píxel de Meta. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.facebook.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://capi-automation.s3.us-east-2.amazonaws.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://bded8a3c6ae-1-1053047382554.us-central1.run.app https://8b-ffbbe167ddcc42afb5f860276d91024e.ecs.us-west-2.on.aws; frame-src https://www.facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com">
-  <title>Cyber Monday | Codex Research</title>
+  <title>Codex Research</title>
   <!-- Página puente para anuncios en verify.codexresearchlab.com. Fuera de
        buscadores y sin enlaces desde la tienda. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0B0C0E">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cyber Monday | Codex Research">
+  <meta property="og:title" content="Codex Research">
   <meta property="og:image" content="https://codexresearchlab.com/assets/og-default.png">
   <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,14 +127,12 @@
       </ul>
 
       <section class="cm-card">
-        <!-- Fechas: el vial de regalo va del 30-nov al 6-dic (ver END en el script).
-             El 30% del pack de 10 sigue hasta el 15-dic (promoEnd en data.js; la
-             ficha lo anuncia como «Offer until Dec 15»). -->
-        <p class="cm-when">CYBER MONDAY · NOV 30 – DEC 6</p>
-        <h2><span>Up to 30% off kits</span><span class="is-acc">+ a free mystery gift</span></h2>
-        <p class="cm-desc">Kits of 3, 5 and 10 vials are 8%, 15% and 30% off the single-vial price. Every order with a compound kit gets one free mystery vial.</p>
-        <p class="cm-count"><span>ENDS IN</span><b data-cm-count>Dec 6</b></p>
-        <p class="cm-fine">One mystery vial per order, while supplies last. The 30% kit price runs through Dec 15. Percentage codes can’t be used on kits.</p>
+        <!-- Sin promo con fecha desde el 2026-12-07 (terminó Cyber Week). Para la
+             próxima: fecha en .cm-when y el contador .cm-count con su script (commit 5b80cc4). -->
+        <p class="cm-when">KIT PRICING</p>
+        <h2><span>Up to 25% off</span><span class="is-acc">with kits</span></h2>
+        <p class="cm-desc">Kits of 3, 5 and 10 vials are 8%, 15% and 25% off the single-vial price.</p>
+        <p class="cm-fine">Percentage codes can’t be used on kits.</p>
       </section>
 
       <!-- `rg=lp` le dice a la tienda que la visita viene de esta página: allí no se
@@ -166,18 +164,6 @@
         var href = a.href;
         setTimeout(function () { location.href = href; }, 300);
       });
-
-      // Cuenta atrás: 6-dic 23:59:59 ET (UTC-5, la misma hora en Panamá).
-      var END = Date.UTC(2026, 11, 7, 4, 59, 59);
-      var out = document.querySelector('[data-cm-count]');
-      function two(n) { return (n < 10 ? '0' : '') + n; }
-      function tick() {
-        var s = Math.floor((END - Date.now()) / 1000);
-        if (s <= 0) { out.textContent = 'ended'; out.previousElementSibling.textContent = 'DEC 6'; return false; }
-        out.textContent = Math.floor(s / 86400) + 'd ' + two(Math.floor(s % 86400 / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
-        return true;
-      }
-      if (tick()) { var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000); }
     })();
   </script>
 </body>
